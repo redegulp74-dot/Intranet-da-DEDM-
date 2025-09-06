@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Intranet - Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .login-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      width: 300px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      padding: 10px;
+      border: none;
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .hidden {
+      display: none;
+    }
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+    .menu {
+      width: 200px;
+      background: #343a40;
+      color: white;
+      padding: 20px;
+    }
+    .menu a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      margin: 10px 0;
+    }
+    .menu a:hover {
+      text-decoration: underline;
+    }
+    .content {
+      flex: 1;
+      padding: 20px;
+      background: #f8f9fa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tela de login -->
+  <div class="login-box" id="loginBox">
+    <h2>Login Intranet</h2>
+    <input type="text" id="usuario" placeholder="Usuário">
+    <input type="password" id="senha" placeholder="Senha">
+    <button onclick="login()">Entrar</button>
+    <p style="color:red;" id="erro" class="hidden">Usuário ou senha incorretos</p>
+  </div>
+
+  <!-- Tela da intranet -->
+  <div class="container hidden" id="intranet">
+    <div class="menu">
+      <h3>Menu</h3>
+      <a href="#" onclick="mostrar('avisos')">Avisos</a>
+      <a href="#" onclick="mostrar('documentos')">Documentos</a>
+      <a href="#" onclick="mostrar('contatos')">Contatos</a>
+      <a href="#" onclick="logout()">Sair</a>
+    </div>
+    <div class="content" id="conteudo">
+      <h2>Bem-vindo à Intranet</h2>
+      <p>Selecione uma opção no menu.</p>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      const usuario = document.getElementById("usuario").value;
+      const senha = document.getElementById("senha").value;
+
+      // Usuário e senha fixos para teste
+      if(usuario === "admin" && senha === "1234") {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("intranet").classList.remove("hidden");
+      } else {
+        document.getElementById("erro").classList.remove("hidden");
+      }
+    }
+
+    function logout() {
+      document.getElementById("intranet").classList.add("hidden");
+      document.getElementById("loginBox").classList.remove("hidden");
+      document.getElementById("usuario").value = "";
+      document.getElementById("senha").value = "";
+    }
+
+    function mostrar(secao) {
+      let conteudo = document.getElementById("conteudo");
+      if(secao === "avisos") {
+        conteudo.innerHTML = "<h2>Avisos</h2><p>Aqui você pode colocar os comunicados internos.</p>";
+      } else if(secao === "documentos") {
+        conteudo.innerHTML = "<h2>Documentos</h2><p>Links para PDFs, planilhas e outros arquivos.</p>";
+      } else if(secao === "contatos") {
+        conteudo.innerHTML = "<h2>Contatos</h2><p>Lista de ramais, emails e responsáveis.</p>";
+      }
+    }
+  </script>
+
+</body>
+</html>
+
